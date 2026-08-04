@@ -116,7 +116,8 @@ st.title("Movies Recommendation System")
 selected_movie = st.selectbox("Enter your favourite Movie Name", movies['title'].values, index=None, placeholder="Select a movie")
 
 def fetch_poster(movie_id):
-    url = f"https://api.themoviedb.org/3/movie/{movie_id}?language=en-US&api_key=51542c6733aa57d006dc78f2ae3ad2ad"
+    TMDB_API_KEY = st.secrets["TMDB_API_KEY"]
+    url = f"https://api.themoviedb.org/3/movie/{movie_id}?language=en-US&api_key={TMDB_API_KEY}"
     response = requests.get(url)
     data = response.json()
     return "http://image.tmdb.org/t/p/w500/" + data["poster_path"]
